@@ -25,6 +25,16 @@ node dist/cli.js --only log-retention,unattached-volumes
 node dist/cli.js --json > report.json
 ```
 
+## Options
+
+Most runs need nothing more than `--region`, but a few flags change the thresholds a check uses:
+
+- `--snapshot-age <n>` — report snapshots at least n days old (default 90).
+- `--idle-days <n>` — days of RDS metrics to look at (default 14).
+- `--idle-cpu <n>` — report RDS instances whose CPU stayed under n percent (default 10).
+
+In CI, add `--fail-on-findings` so the command exits with code 1 when anything is found.
+
 ## What it looks for
 
 | Check | What gets flagged | Why it costs money |
